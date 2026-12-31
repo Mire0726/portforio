@@ -46,6 +46,7 @@ export function Sidebar({ active, visited, onNavigate }: Props) {
         <SidebarSection title="ダイレクトメッセージ">
           {channels.filter((c) => c.kind === "dm").map((c) => item(c, <Presence />))}
         </SidebarSection>
+        <a href="/blog/" className={`${itemBase} mt-3 text-sidebar-muted hover:bg-sidebar-hover`}>ブログ</a>
         <SidebarSection title="外部リンク">
           {Object.values(links).map((l) => (
             <a

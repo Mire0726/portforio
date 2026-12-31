@@ -65,7 +65,7 @@ function fieldsOf(file: string, data: Record<string, unknown>) {
 }
 
 /** Splits a content file into validated frontmatter fields and body paragraphs (split on blank lines). */
-export function readContent(file: string, raw: string): { fields: Fields; body: string[] } {
+export function readMarkdown(file: string, raw: string) {
   const m = raw.match(FRONTMATTER);
   if (!m) throw new ContentError(file, "先頭に --- で囲んだ frontmatter が必要です");
 
@@ -74,12 +74,17 @@ export function readContent(file: string, raw: string): { fields: Fields; body: 
     throw new ContentError(file, "frontmatter は key: value の形で書いてください");
   }
 
+  return { fields: fieldsOf(file, data as Record<string, unknown>), markdown: m[2] };
+}
+
+export function readContent(file: string, raw: string): { fields: Fields; body: string[] } {
+  const { fields, markdown } = readMarkdown(file, raw);
   // Japanese text: a single line break inside a paragraph joins without a space.
-  const body = m[2]
+  const body = markdown
     .trim()
     .split(/\r?\n\s*\r?\n/)
     .map((p) => p.replace(/\s*\r?\n\s*/g, "").trim())
     .filter(Boolean);
 
-  return { fields: fieldsOf(file, data as Record<string, unknown>), body };
+  return { fields, body };
 }

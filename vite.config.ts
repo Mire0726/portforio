@@ -1,3 +1,4 @@
+import { blog } from "./scripts/blog.ts";
 import { defineConfig, type Plugin } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
@@ -34,5 +35,5 @@ function content(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), content()],
+  plugins: [react(), tailwindcss(), content(), blog()],
 });
