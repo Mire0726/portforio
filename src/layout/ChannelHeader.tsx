@@ -23,8 +23,13 @@ export function ChannelHeader({ channel, onBack }: Props) {
         <h1 className="text-lg leading-tight font-black max-md:text-base">{channelLabel(channel).replace(/^#/, "# ")}</h1>
         <p className="truncate text-[13px] text-muted max-md:text-[11px]">{channel.topic}</p>
       </div>
-      {/* Mirrors the back button so the title capsule sits centered. */}
-      <span className="size-11 shrink-0 md:hidden" aria-hidden />
+      <a
+        href="/blog/"
+        aria-label="ブログを開く"
+        className="ml-auto inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center text-sm font-semibold text-link max-md:glass max-md:rounded-full"
+      >
+        blog
+      </a>
     </header>
   );
 }

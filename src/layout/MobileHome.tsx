@@ -30,6 +30,7 @@ export function MobileHome({ visited, onNavigate }: Props) {
                 <Presence /> {profile.title}
               </p>
             </div>
+            <a href="/blog/" aria-label="ブログを開く" className="ml-auto inline-flex min-h-11 items-center px-2 text-sm font-semibold text-white underline">blog</a>
           </div>
           <p className="mt-2 text-[13px] text-sidebar-muted">{profile.status}</p>
         </header>
