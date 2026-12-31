@@ -95,7 +95,7 @@ Workers の静的アセット配信は無料プランでリクエスト数無制
 
 ## ブログ
 
-`content/blog/` に `my-first-post.md` のようなファイルを追加すると、同じドメインの `/blog/` に新しい順で並びます。記事の URL は `/blog/my-first-post/` です。ファイル名には半角小文字・数字と区切りのハイフンを使います。
+`content/blog/_template.md` を同じフォルダーに `my-first-post.md` などの名前でコピーして編集すると、同じドメインの `/blog/` に新しい順で並びます。記事の URL は `/blog/my-first-post/` です。ファイル名には半角小文字・数字と区切りのハイフンを使います。
 
 ````markdown
 ---
